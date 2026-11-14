@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${titulo}">Title</title>
+</head>
+<body>
+<h1 th:text="${mensaje}">Mensaje </h1>
+
+<ul>
+    <li th:text="${usuario.id}"></li>
+    <li th:text="${usuario.nombre}"></li>
+    <li th:text="${usuario.apellidos}"></li>
+    <li th:text="${usuario.email}"></li>
+</ul>
+</body>
+</html>
