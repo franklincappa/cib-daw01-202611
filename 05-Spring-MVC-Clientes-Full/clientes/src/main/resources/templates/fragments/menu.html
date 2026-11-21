@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<!-- Fragmento reutilizable: se inserta en cada página con th:replace -->
+<nav th:fragment="menu" class="navbar navbar-expand navbar-dark bg-dark mb-4">
+    <div class="container">
+        <a class="navbar-brand" th:href="@{/clientes}">Gestión de Clientes v2</a>
+        <div class="navbar-nav">
+            <a class="nav-link" th:href="@{/clientes}">Clientes</a>
+
+        </div>
+    </div>
+</nav>
+
+</body>
+</html>
