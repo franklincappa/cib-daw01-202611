@@ -1,0 +1,66 @@
+<div style="max-width: 760px">
+  <h1 class="mb-3">{{ titulo() }}</h1>
+
+  @if (error()) {
+    <div class="alert alert-danger">{{ error() }}</div>
+  }
+
+  <form [formGroup]="form" (ngSubmit)="guardar()">
+    <div class="row">
+      <div class="col-md-5 mb-3">
+        <label class="form-label">Tipo de documento</label>
+        <select class="form-select" formControlName="idTipoDocumento" [class.is-invalid]="invalido('idTipoDocumento')">
+          <option [ngValue]="null">-- Seleccione --</option>
+          @for (t of tiposDocumento(); track t.idTipoDocumento) {
+            <option [ngValue]="t.idTipoDocumento">{{ t.codigo }} - {{ t.descripcion }}</option>
+          }
+        </select>
+      </div>
+      <div class="col-md-7 mb-3">
+        <label class="form-label">Número de documento</label>
+        <input class="form-control" formControlName="numeroDocumento" maxlength="15" [class.is-invalid]="invalido('numeroDocumento')">
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-md-6 mb-3">
+        <label class="form-label">Nombres</label>
+        <input class="form-control" formControlName="nombres" [class.is-invalid]="invalido('nombres')">
+      </div>
+      <div class="col-md-6 mb-3">
+        <label class="form-label">Apellidos</label>
+        <input class="form-control" formControlName="apellidos" [class.is-invalid]="invalido('apellidos')">
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-md-7 mb-3">
+        <label class="form-label">Email</label>
+        <input type="email" class="form-control" formControlName="email">
+      </div>
+      <div class="col-md-5 mb-3">
+        <label class="form-label">Teléfono</label>
+        <input class="form-control" formControlName="telefono" maxlength="15">
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-md-7 mb-3">
+        <label class="form-label">Dirección</label>
+        <input class="form-control" formControlName="direccion">
+      </div>
+      <div class="col-md-5 mb-3">
+        <label class="form-label">Departamento</label>
+        <select class="form-select" formControlName="idDepartamento" [class.is-invalid]="invalido('idDepartamento')">
+          <option [ngValue]="null">-- Seleccione --</option>
+          @for (d of departamentos(); track d.idDepartamento) {
+            <option [ngValue]="d.idDepartamento">{{ d.nombre }} ({{ d.capital }})</option>
+          }
+        </select>
+      </div>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Guardar</button>
+    <a class="btn btn-secondary ms-2" routerLink="/clientes">Cancelar</a>
+  </form>
+</div>

@@ -1,0 +1,52 @@
+<h1 class="mb-3">Clientes</h1>
+
+@if (mensaje()) {
+  <div class="alert alert-success">{{ mensaje() }}</div>
+}
+
+<!-- Filtro por departamento -->
+<div class="row g-2 mb-3">
+  <div class="col-auto">
+    <select class="form-select" [(ngModel)]="idDepartamento">
+      <option [ngValue]="null">-- Todos los departamentos --</option>
+      @for (d of departamentos(); track d.idDepartamento) {
+        <option [ngValue]="d.idDepartamento">{{ d.nombre }}</option>
+      }
+    </select>
+  </div>
+  <div class="col-auto"><button class="btn btn-secondary" (click)="listar()">Filtrar</button></div>
+  <div class="col-auto"><a class="btn btn-primary" routerLink="/clientes/nuevo">+ Nuevo cliente</a></div>
+</div>
+
+<table class="table table-striped table-hover align-middle">
+  <thead class="table-dark">
+    <tr>
+      <th>Documento</th>
+      <th>Cliente</th>
+      <th>Email</th>
+      <th>Teléfono</th>
+      <th>Ciudad / Departamento</th>
+      <th>Registro</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (c of clientes(); track c.idCliente) {
+      <tr>
+        <td>{{ c.tipoDocumento }} {{ c.numeroDocumento }}</td>
+        <td>{{ c.apellidos }}, {{ c.nombres }}</td>
+        <td>{{ c.email }}</td>
+        <td>{{ c.telefono }}</td>
+        <td>{{ c.ciudad }} / {{ c.departamento }}</td>
+        <td>{{ c.fechaRegistro | date: 'dd/MM/yyyy' }}</td>
+        <td>
+          <a class="btn btn-sm btn-info" [routerLink]="['/clientes', c.idCliente]">Contactos</a>
+          <a class="btn btn-sm btn-warning ms-1" [routerLink]="['/clientes/editar', c.idCliente]">Editar</a>
+          <button class="btn btn-sm btn-danger ms-1" (click)="eliminar(c)">Eliminar</button>
+        </td>
+      </tr>
+    } @empty {
+      <tr><td colspan="7" class="text-center text-muted">No hay clientes en este departamento</td></tr>
+    }
+  </tbody>
+</table>

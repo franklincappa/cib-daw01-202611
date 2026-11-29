@@ -1,0 +1,38 @@
+@if (detalle(); as d) {
+  <h1 class="mb-3">{{ d.cliente.apellidos }}, {{ d.cliente.nombres }}</h1>
+
+  <div class="card mb-4">
+    <div class="card-body">
+      <p class="mb-1"><b>Documento:</b> {{ d.cliente.tipoDocumento }} {{ d.cliente.numeroDocumento }}</p>
+      <p class="mb-1"><b>Email:</b> {{ d.cliente.email }}</p>
+      <p class="mb-1"><b>Teléfono:</b> {{ d.cliente.telefono }}</p>
+      <p class="mb-1"><b>Dirección:</b> {{ d.cliente.direccion }}</p>
+      <p class="mb-1"><b>Ciudad / Departamento:</b> {{ d.cliente.ciudad }} / {{ d.cliente.departamento }}</p>
+      <p class="mb-0"><b>Registrado el:</b> {{ d.cliente.fechaRegistro | date: 'dd/MM/yyyy' }}</p>
+    </div>
+  </div>
+
+  <!-- Contactos: la lista @OneToMany que la API devuelve dentro del detalle -->
+  <h2 class="h4">Contactos ({{ d.contactos.length }})</h2>
+  <table class="table table-sm table-bordered">
+    <thead class="table-light">
+      <tr><th>Nombre</th><th>Parentesco</th><th>Teléfono</th><th>Email</th></tr>
+    </thead>
+    <tbody>
+      @for (cc of d.contactos; track cc.idContacto) {
+        <tr>
+          <td>{{ cc.nombreContacto }}</td>
+          <td>{{ cc.parentesco }}</td>
+          <td>{{ cc.telefono }}</td>
+          <td>{{ cc.email }}</td>
+        </tr>
+      } @empty {
+        <tr><td colspan="4" class="text-center text-muted">Este cliente no tiene contactos registrados</td></tr>
+      }
+    </tbody>
+  </table>
+} @else {
+  <p class="text-muted">Cargando...</p>
+}
+
+<a class="btn btn-secondary" routerLink="/clientes">Volver</a>
